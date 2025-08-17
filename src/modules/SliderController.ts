@@ -1,12 +1,17 @@
 import type SliderModel from "./SliderModel.js";
 import type SliderView from "./SliderView.js";
+import type CreatePostDto from "./CreatePostDto.js";
+import Post from "./Post.js";
 
 export default class SliderController {
     private model: SliderModel;
-    private view: SliderView;
+    private view?: SliderView;
 
-    constructor(model: SliderModel, view: SliderView) {
+    constructor(model: SliderModel) {
         this.model = model;
+    }
+
+    setView(view: SliderView): void {
         this.view = view;
     }
 
@@ -14,16 +19,26 @@ export default class SliderController {
         if (this.model.getIsLoading()) return;
 
         try {
-            this.view.setLoadingState(true);
+            this.view?.setLoadingState(true);
             const newPosts = await this.model.loadPosts();
 
             if (newPosts.length > 0) {
-                this.view.appendCards(newPosts);
+                this.view?.appendCards(newPosts);
             }
         } catch (error) {
             console.error("Error loading posts:", error);
         } finally {
-            this.view.setLoadingState(false);
+            this.view?.setLoadingState(false);
+        }
+    }
+
+    async handleCreatePost(postDto: CreatePostDto): Promise<void> {
+        try {
+            const postResponse = await this.model.createPost(postDto);
+            const post = new Post(postResponse.id, postResponse.userId, postResponse.text, postResponse.createdAt);
+            this.view?.appendCardsToTop([post]);
+        } catch (error) {
+            console.error("Error creating post:", error);
         }
     }
 
@@ -49,7 +64,8 @@ export default class SliderController {
         try {
             const initialPosts = await this.model.loadPosts();
             this.setScrollEndEventListener();
-            this.view.appendCards(initialPosts);
+            this.view?.appendCards(initialPosts);
+            this.view?.addEventListeners();
         } catch (error) {
             console.error("Error initializing slider:", error);
         }

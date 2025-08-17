@@ -1,6 +1,7 @@
 import ApiModel from "./ApiModel.js";
 import Post from "./Post.js";
 import type PostResponse from "./PostResponse.js";
+import type CreatePostDto from "./CreatePostDto.js";
 
 export default class SliderModel {
     private totalAppended: number;
@@ -33,6 +34,12 @@ export default class SliderModel {
         } finally {
             this.isLoading = false;
         }
+    }
+
+    async createPost(postDto: CreatePostDto): Promise<PostResponse> {
+        const newPostData = await ApiModel.addPost(this.dataUrl, postDto);
+        this.totalAppended++;
+        return newPostData;
     }
 
     getIsLoading(): boolean {

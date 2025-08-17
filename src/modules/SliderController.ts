@@ -1,10 +1,16 @@
+import type SliderModel from "./SliderModel.js";
+import type SliderView from "./SliderView.js";
+
 export default class SliderController {
-    constructor(model, view) {
+    private model: SliderModel;
+    private view: SliderView;
+
+    constructor(model: SliderModel, view: SliderView) {
         this.model = model;
         this.view = view;
     }
 
-    async loadNextBlock() {
+    async loadNextBlock(): Promise<void> {
         if (this.model.getIsLoading()) return;
 
         try {
@@ -21,8 +27,8 @@ export default class SliderController {
         }
     }
 
-    setScrollEndEventListener() {
-        let scrollTimeout;
+    setScrollEndEventListener(): void {
+        let scrollTimeout: number | undefined;
 
         window.addEventListener('scroll', () => {
             clearTimeout(scrollTimeout);
@@ -39,7 +45,7 @@ export default class SliderController {
         });
     }
 
-    async init() {
+    async init(): Promise<void> {
         try {
             const initialPosts = await this.model.loadPosts();
             this.setScrollEndEventListener();

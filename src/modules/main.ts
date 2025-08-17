@@ -3,12 +3,10 @@ import SliderModel from './SliderModel.js';
 import SliderController from './SliderController.js';
 
 const DATA_URL = "http://localhost:3000/messages";
-const MAX_POSTS = 100;
+const MAX_POSTS = 28;
 const POSTS_LIMIT = 10;
 
 const sliderElements = {
-    buttonNext: document.querySelector('.button_next'),
-    buttonPrev: document.querySelector('.button_prev'),
     postsSlider: document.querySelector('.posts__slider'),
 };
 

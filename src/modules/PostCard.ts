@@ -1,9 +1,13 @@
+import type Post from "./Post.js";
+
 export default class PostCard {
-    constructor(post) {
-        this.element = this.create(post.id, post.userId, post.text, post.createdAt);
+    private readonly element: HTMLElement;
+
+    constructor(post: Post) {
+        this.element = this.create(post.getId(), post.getUserId(), post.getText(), post.getCreatedAt());
     }
 
-    create(id, userId, text, createdAt) {
+    create(id: number, userId: number, text: string, createdAt: string): HTMLElement {
         const containerElement = document.createElement('article');
         containerElement.classList.add("posts__card");
 
@@ -32,5 +36,9 @@ export default class PostCard {
         infoElement.appendChild(idElement);
 
         return containerElement;
+    }
+
+    getElement(): HTMLElement {
+        return this.element;
     }
 }

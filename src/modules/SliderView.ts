@@ -1,20 +1,23 @@
 import PostCard from "./PostCard.js";
+import type Post from "./Post.js";
 
 export default class SliderView {
-    constructor(sliderElements) {
+    private elements: any;
+
+    constructor(sliderElements: any) {
         this.elements = sliderElements;
     }
 
-    appendCards(posts) {
+    appendCards(posts: Post[]): void {
         const fragment = document.createDocumentFragment();
         for (const post of posts) {
             console.log(post);
-            fragment.appendChild(new PostCard(post).element);
+            fragment.appendChild(new PostCard(post).getElement());
         }
         this.elements.postsSlider.appendChild(fragment);
     }
 
-    setLoadingState(isLoading) {
+    setLoadingState(isLoading: boolean): void {
         let loader = this.elements.postsSlider.querySelector('.loader');
 
         if (isLoading) {

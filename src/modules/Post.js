@@ -1,12 +1,12 @@
 export default class Post {
-    constructor(userId, id, title, content) {
-        this.userId = userId;
+    constructor(id, userId, text, createdAt) {
         this.id = id;
-        this.title = title;
-        this.content = content;
+        this.userId = userId;
+        this.text = text;
+        this.createdAt = createdAt;
     }
 
     static fromJson(json) {
-        return new Post(json.userId, json.id, json.title, json.body);
+        return new Post(json.id, json.userId, json.text, json.createdAt);
     }
 }

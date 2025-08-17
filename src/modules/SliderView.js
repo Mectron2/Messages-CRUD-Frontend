@@ -8,6 +8,7 @@ export default class SliderView {
     appendCards(posts) {
         const fragment = document.createDocumentFragment();
         for (const post of posts) {
+            console.log(post);
             fragment.appendChild(new PostCard(post).element);
         }
         this.elements.postsSlider.appendChild(fragment);

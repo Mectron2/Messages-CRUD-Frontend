@@ -1,21 +1,21 @@
 export default class PostCard {
     constructor(post) {
-        this.element = this.create(post.userId, post.id, post.title, post.content);
+        this.element = this.create(post.id, post.userId, post.text, post.createdAt);
     }
 
-    create(userId, id, title, content) {
+    create(id, userId, text, createdAt) {
         const containerElement = document.createElement('article');
         containerElement.classList.add("posts__card");
 
-        const titleElement = document.createElement('h3');
-        titleElement.classList.add("posts__card-title");
-        titleElement.textContent = title;
-        containerElement.appendChild(titleElement);
+        const createdAtElement = document.createElement('h3');
+        createdAtElement.classList.add("posts__card-title");
+        createdAtElement.textContent = createdAt;
+        containerElement.appendChild(createdAtElement);
 
-        const contentElement = document.createElement('p');
-        contentElement.classList.add('posts__card-content');
-        contentElement.textContent = content;
-        containerElement.appendChild(contentElement);
+        const textElement = document.createElement('p');
+        textElement.classList.add('posts__card-content');
+        textElement.textContent = text;
+        containerElement.appendChild(textElement);
 
         const infoElement = document.createElement('div');
         infoElement.classList.add('posts__card-info');

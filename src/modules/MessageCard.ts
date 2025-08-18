@@ -1,38 +1,38 @@
-import type Post from "./Post.js";
+import type Message from "./Message.js";
 
-export default class PostCard {
+export default class MessageCard {
     private readonly element: HTMLElement;
 
-    constructor(post: Post) {
-        this.element = this.create(post.getId(), post.getUserId(), post.getText(), post.getCreatedAt());
+    constructor(message: Message) {
+        this.element = this.create(message.getId(), message.getUserId(), message.getText(), message.getCreatedAt());
     }
 
     create(id: number, userId: number, text: string, createdAt: string): HTMLElement {
         const containerElement = document.createElement('article');
-        containerElement.classList.add("posts__card");
+        containerElement.classList.add("message__card");
 
         const createdAtElement = document.createElement('h3');
-        createdAtElement.classList.add("posts__card-title");
+        createdAtElement.classList.add("message__card-date");
         createdAtElement.textContent = createdAt;
         containerElement.appendChild(createdAtElement);
 
         const textElement = document.createElement('p');
-        textElement.classList.add('posts__card-content');
+        textElement.classList.add('message__card-content');
         textElement.textContent = text;
         containerElement.appendChild(textElement);
 
         const infoElement = document.createElement('div');
-        infoElement.classList.add('posts__card-info');
+        infoElement.classList.add('message__card-info');
         containerElement.appendChild(infoElement);
 
         const userElement = document.createElement('p');
-        userElement.classList.add("posts__card-user");
+        userElement.classList.add("message__card-user");
         userElement.textContent = `User id: ${userId}`;
         infoElement.appendChild(userElement);
 
         const idElement = document.createElement('p');
-        idElement.classList.add('posts__card-post-id');
-        idElement.textContent = `Post id: ${id}`;
+        idElement.classList.add('message__card-message-id');
+        idElement.textContent = `Message id: ${id}`;
         infoElement.appendChild(idElement);
 
         return containerElement;

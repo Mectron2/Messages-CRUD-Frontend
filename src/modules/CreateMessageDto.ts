@@ -1,14 +1,10 @@
-export default class CreatePostDto {
+export default class CreateMessageDto {
     private readonly userId: number;
     private readonly text: string;
 
     constructor(userId: number, text: string) {
         this.userId = userId;
         this.text = text;
-    }
-
-    static fromJson(json: { userId: number; text: string }): CreatePostDto {
-        return new CreatePostDto(json.userId, json.text);
     }
 
     toJson(): string {

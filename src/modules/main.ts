@@ -1,23 +1,22 @@
-import SliderView from "./SliderView.js";
-import SliderModel from './SliderModel.js';
-import SliderController from './SliderController.js';
+import FeedView from "./FeedView.js";
+import FeedModel from './FeedModel.js';
+import FeedController from './FeedController.js';
 
 const DATA_URL = "http://localhost:3000/messages";
-const MAX_POSTS = 28;
-const POSTS_LIMIT = 10;
+const MESSAGES_LIMIT = 10;
 
 const sliderElements = {
-    userIdInput: document.querySelector('.userIdInput'),
-    textInput: document.querySelector('.textInput'),
-    addPostButton: document.querySelector('.addPostButton'),
-    postsSlider: document.querySelector('.posts__slider'),
+    userIdInput: document.querySelector('.modal__user-id-input'),
+    textInput: document.querySelector('.modal__text-input'),
+    addMessageButton: document.querySelector('.modal__add-message-button'),
+    messagesFeed: document.querySelector('.messages__feed'),
 };
 
-const sliderModel = new SliderModel(POSTS_LIMIT, MAX_POSTS, DATA_URL)
-const sliderController = new SliderController(sliderModel);
+const sliderModel = new FeedModel(MESSAGES_LIMIT, DATA_URL)
+const sliderController = new FeedController(sliderModel);
 
-const sliderView = new SliderView(sliderElements, {
-    handleCreatePost: (dto) => sliderController.handleCreatePost(dto)
+const sliderView = new FeedView(sliderElements, {
+    handleCreateMessage: (dto) => sliderController.handleCreateMessage(dto)
 });
 
 sliderController.setView(sliderView);

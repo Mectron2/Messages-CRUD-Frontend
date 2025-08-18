@@ -1,4 +1,4 @@
-export default class Post {
+export default class Message {
     private readonly id: number;
     private readonly userId: number;
     private readonly text: string;
@@ -11,8 +11,8 @@ export default class Post {
         this.createdAt = createdAt;
     }
 
-    static fromJson(json: { id: number; userId: number; text: string; createdAt: string }): Post {
-        return new Post(json.id, json.userId, json.text, json.createdAt);
+    static fromJson(json: { id: number; userId: number; text: string; createdAt: string }): Message {
+        return new Message(json.id, json.userId, json.text, json.createdAt);
     }
 
     getId(): number {

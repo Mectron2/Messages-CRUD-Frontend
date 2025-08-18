@@ -1,17 +1,17 @@
-import type SliderModel from "./SliderModel.js";
-import type SliderView from "./SliderView.js";
-import type CreatePostDto from "./CreatePostDto.js";
-import Post from "./Post.js";
+import type FeedModel from "./FeedModel.js";
+import type FeedView from "./FeedView.js";
+import type CreateMessageDto from "./CreateMessageDto.js";
+import Message from "./Message.js";
 
-export default class SliderController {
-    private model: SliderModel;
-    private view?: SliderView;
+export default class FeedController {
+    private model: FeedModel;
+    private view?: FeedView;
 
-    constructor(model: SliderModel) {
+    constructor(model: FeedModel) {
         this.model = model;
     }
 
-    setView(view: SliderView): void {
+    setView(view: FeedView): void {
         this.view = view;
     }
 
@@ -20,25 +20,25 @@ export default class SliderController {
 
         try {
             this.view?.setLoadingState(true);
-            const newPosts = await this.model.loadPosts();
+            const messages = await this.model.loadMessages();
 
-            if (newPosts.length > 0) {
-                this.view?.appendCards(newPosts);
+            if (messages.length > 0) {
+                this.view?.appendCards(messages);
             }
         } catch (error) {
-            console.error("Error loading posts:", error);
+            console.error("Error loading messages:", error);
         } finally {
             this.view?.setLoadingState(false);
         }
     }
 
-    async handleCreatePost(postDto: CreatePostDto): Promise<void> {
+    async handleCreateMessage(messageDto: CreateMessageDto): Promise<void> {
         try {
-            const postResponse = await this.model.createPost(postDto);
-            const post = new Post(postResponse.id, postResponse.userId, postResponse.text, postResponse.createdAt);
-            this.view?.appendCardsToTop([post]);
+            const messageResponse = await this.model.createMessage(messageDto);
+            const message = new Message(messageResponse.id, messageResponse.userId, messageResponse.text, messageResponse.createdAt);
+            this.view?.appendCardsToTop([message]);
         } catch (error) {
-            console.error("Error creating post:", error);
+            console.error("Error creating message:", error);
         }
     }
 
@@ -53,7 +53,7 @@ export default class SliderController {
                 const windowHeight = window.innerHeight;
                 const docHeight = document.documentElement.scrollHeight;
 
-                if ((scrollTop + windowHeight >= docHeight - 50) && this.model.canLoadMore()) {
+                if ((scrollTop + windowHeight >= docHeight - 50)) {
                     await this.loadNextBlock();
                 }
             }, 50);
@@ -62,9 +62,9 @@ export default class SliderController {
 
     async init(): Promise<void> {
         try {
-            const initialPosts = await this.model.loadPosts();
+            const initialMessages = await this.model.loadMessages();
             this.setScrollEndEventListener();
-            this.view?.appendCards(initialPosts);
+            this.view?.appendCards(initialMessages);
             this.view?.addEventListeners();
         } catch (error) {
             console.error("Error initializing slider:", error);

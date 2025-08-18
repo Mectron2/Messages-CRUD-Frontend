@@ -52,8 +52,10 @@ export default class FeedView {
         if (target.matches('.button_delete')) {
             const card = target.closest('.message__card') as HTMLElement;
             if (card) {
-                const id = card.dataset.id as string;
-                await this.actions.handleDeleteMessage(Number(id));
+                if (confirm(`Are you sure you want to delete this message?`)) {
+                    const id = card.dataset.id as string;
+                    await this.actions.handleDeleteMessage(Number(id));
+                }
             }
         }
     }
@@ -63,8 +65,13 @@ export default class FeedView {
         const text: string = this.elements.textInput.value;
 
         const userId = Number(userIdRaw);
-        if (!Number.isInteger(userId)) {
-            console.warn('Invalid userId:', userIdRaw);
+        if (!Number.isInteger(userId) || userId <= 0) {
+            alert(`Invalid userId. Must be a positive integer.`);
+            return;
+        }
+
+        if (!text.trim()) {
+            alert('Text cannot be empty.');
             return;
         }
 
@@ -77,15 +84,23 @@ export default class FeedView {
         }
     }
 
-    private async handleScroll(): Promise<void> {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const windowHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
+    private handleScroll = (() => {
+        let timeout: ReturnType<typeof setTimeout> | null = null;
 
-        if (scrollTop + windowHeight >= docHeight - 50) {
-            await this.actions.loadNextBlock();
-        }
-    }
+        return async (): Promise<void> => {
+            if (timeout) clearTimeout(timeout);
+
+            timeout = setTimeout(async () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const windowHeight = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight;
+
+                if (scrollTop + windowHeight >= docHeight - 50) {
+                    await this.actions.loadNextBlock();
+                }
+            }, 150);
+        };
+    })();
 
     private enterEditMode(card: HTMLElement): void {
         if (card.classList.contains('editing')) return;
@@ -172,7 +187,7 @@ export default class FeedView {
 
             const newText = textarea.value.trim();
             if (!newText) {
-                console.warn('Text empty — skipping update');
+                alert('Text cannot be empty.');
                 return;
             }
 

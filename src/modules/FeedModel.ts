@@ -9,6 +9,7 @@ export default class FeedModel {
     private messagesLimit: number;
     private readonly dataUrl: string;
     private isLoading: boolean;
+    private lastAppended: number = 1;
 
     constructor(messagesLimit: number, dataUrl: string) {
         this.totalAppended = 0;
@@ -18,7 +19,7 @@ export default class FeedModel {
     }
 
     async loadMessages(limit = this.messagesLimit): Promise<Message[]> {
-        if (this.isLoading) {
+        if (this.isLoading || this.lastAppended === 0) {
             return [];
         }
 
@@ -32,6 +33,7 @@ export default class FeedModel {
             const messages = rawMessages.map((messageData) => Message.fromJson(messageData));
 
             this.totalAppended += messages.length;
+            this.lastAppended = messages.length;
 
             return messages;
         } finally {

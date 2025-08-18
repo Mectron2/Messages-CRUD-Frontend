@@ -10,6 +10,7 @@ export default class MessageCard {
     create(id: number, userId: number, text: string, createdAt: string): HTMLElement {
         const containerElement = document.createElement('article');
         containerElement.classList.add("message__card");
+        containerElement.dataset.id = id.toString();
 
         const createdAtElement = document.createElement('h3');
         createdAtElement.classList.add("message__card-date");

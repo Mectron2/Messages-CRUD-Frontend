@@ -17,19 +17,18 @@ export default class MessageCard {
         containerElement.classList.add('message__card');
         containerElement.dataset.id = id.toString();
 
-        const createdAtElement = document.createElement('h3');
-        createdAtElement.classList.add('message__card-date');
-        createdAtElement.textContent = createdAt;
-        containerElement.appendChild(createdAtElement);
-
-        const textElement = document.createElement('p');
+        const textElement = document.createElement('h3');
         textElement.classList.add('message__card-content');
         textElement.textContent = text;
         containerElement.appendChild(textElement);
 
+        const footerElement = document.createElement('div');
+        footerElement.classList.add('message__card-footer');
+        containerElement.appendChild(footerElement);
+
         const infoElement = document.createElement('div');
         infoElement.classList.add('message__card-info');
-        containerElement.appendChild(infoElement);
+        footerElement.appendChild(infoElement);
 
         const userElement = document.createElement('p');
         userElement.classList.add('message__card-user');
@@ -41,15 +40,24 @@ export default class MessageCard {
         idElement.textContent = `Message id: ${id}`;
         infoElement.appendChild(idElement);
 
+        const createdAtElement = document.createElement('p');
+        createdAtElement.classList.add('message__card-date');
+        createdAtElement.textContent = new Date(createdAt).toLocaleString();
+        infoElement.appendChild(createdAtElement);
+
+        const controlElement = document.createElement('div');
+        controlElement.classList.add('message__card-control');
+        footerElement.appendChild(controlElement);
+
         const editButton = document.createElement('button');
         editButton.classList.add('message__card-edit-button');
         editButton.textContent = 'Edit';
-        infoElement.appendChild(editButton);
+        controlElement.appendChild(editButton);
 
         const deleteButton = document.createElement('button');
         deleteButton.classList.add('message__card-delete-button');
         deleteButton.textContent = 'Delete';
-        infoElement.appendChild(deleteButton);
+        controlElement.appendChild(deleteButton);
 
         return containerElement;
     }

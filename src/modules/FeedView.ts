@@ -12,19 +12,21 @@ export default class FeedView {
         this.actions = actions;
     }
 
-    appendCards(messages: Message[]): void {
+    createCardsFragment(messages: Message[]): DocumentFragment {
         const fragment = document.createDocumentFragment();
         for (const message of messages) {
             fragment.appendChild(new MessageCard(message).getElement());
         }
+        return fragment;
+    }
+
+    appendCards(messages: Message[]): void {
+        const fragment = this.createCardsFragment(messages);
         this.elements.messagesFeed.appendChild(fragment);
     }
 
     appendCardsToTop(messages: Message[]): void {
-        const fragment = document.createDocumentFragment();
-        for (const message of messages) {
-            fragment.appendChild(new MessageCard(message).getElement());
-        }
+        const fragment = this.createCardsFragment(messages);
         this.elements.messagesFeed.prepend(fragment);
     }
 
@@ -104,8 +106,9 @@ export default class FeedView {
         textarea.value = currentText;
         textarea.rows = 4;
 
-        const info = card.querySelector('.message__card-info') as HTMLElement;
-        card.insertBefore(textarea, info);
+        const footerEl = card.querySelector('.message__card-footer') as HTMLElement;
+        const controlContainer = card.querySelector('.message__card-control') as HTMLElement;
+        card.insertBefore(textarea, footerEl);
 
         const saveBtn = document.createElement('button');
         saveBtn.classList.add('message__card-save-button');
@@ -115,8 +118,8 @@ export default class FeedView {
         cancelBtn.classList.add('message__card-cancel-button');
         cancelBtn.textContent = 'Cancel';
 
-        info.appendChild(saveBtn);
-        info.appendChild(cancelBtn);
+        controlContainer.appendChild(saveBtn);
+        controlContainer.appendChild(cancelBtn);
 
         textarea.focus();
     }

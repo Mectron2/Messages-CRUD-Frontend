@@ -6,8 +6,8 @@ const DATA_URL = 'http://localhost:3000/messages';
 const MESSAGES_LIMIT = 10;
 
 const pageElements = {
-    userIdInput: document.querySelector('.modal__user-id-input'),
-    textInput: document.querySelector('.modal__text-input'),
+    userIdInput: document.querySelector('.input_user-id'),
+    textInput: document.querySelector('.input_text'),
     addMessageButton: document.querySelector('.button_add-message'),
     messagesFeed: document.querySelector('.messages__feed'),
     modal: document.querySelector('.modal'),

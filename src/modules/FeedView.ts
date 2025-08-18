@@ -49,7 +49,7 @@ export default class FeedView {
 
     private async handleDeleteClick(event: Event): Promise<void> {
         const target = event.target as HTMLElement;
-        if (target.matches('.message__card-delete-button')) {
+        if (target.matches('.button_delete')) {
             const card = target.closest('.message__card') as HTMLElement;
             if (card) {
                 const id = card.dataset.id as string;
@@ -91,8 +91,8 @@ export default class FeedView {
         if (card.classList.contains('editing')) return;
         card.classList.add('editing');
 
-        const editButton = card.querySelector('.message__card-edit-button') as HTMLElement;
-        const deleteButton = card.querySelector('.message__card-delete-button') as HTMLElement;
+        const editButton = card.querySelector('.button_edit') as HTMLElement;
+        const deleteButton = card.querySelector('.button_delete') as HTMLElement;
         editButton.style.display = 'none';
         deleteButton.style.display = 'none';
 
@@ -102,7 +102,7 @@ export default class FeedView {
         if (contentEl) contentEl.style.display = 'none';
 
         const textarea = document.createElement('textarea');
-        textarea.classList.add('message__card-textarea');
+        textarea.classList.add('input', 'input_patch-message');
         textarea.value = currentText;
         textarea.rows = 4;
 
@@ -111,15 +111,19 @@ export default class FeedView {
         card.insertBefore(textarea, footerEl);
 
         const saveBtn = document.createElement('button');
-        saveBtn.classList.add('message__card-save-button');
-        saveBtn.textContent = 'Save';
+        saveBtn.classList.add('button', 'button_save', 'button_icon');
+
+        const saveIcon = FeedView.createSvgIcon('save');
+        saveBtn.appendChild(saveIcon);
 
         const cancelBtn = document.createElement('button');
-        cancelBtn.classList.add('message__card-cancel-button');
-        cancelBtn.textContent = 'Cancel';
+        cancelBtn.classList.add('button', 'button_cancel', 'button_icon');
 
-        controlContainer.appendChild(saveBtn);
+        const cancelIcon = FeedView.createSvgIcon('cancel');
+        cancelBtn.appendChild(cancelIcon);
+
         controlContainer.appendChild(cancelBtn);
+        controlContainer.appendChild(saveBtn);
 
         textarea.focus();
     }
@@ -127,9 +131,7 @@ export default class FeedView {
     private exitEditMode(card: HTMLElement, restoreText?: string): void {
         card.classList.remove('editing');
 
-        const textarea = card.querySelector(
-            '.message__card-textarea'
-        ) as HTMLTextAreaElement | null;
+        const textarea = card.querySelector('.input_patch-message') as HTMLTextAreaElement | null;
         if (textarea) textarea.remove();
 
         const contentEl = card.querySelector('.message__card-content') as HTMLElement | null;
@@ -138,10 +140,10 @@ export default class FeedView {
             contentEl.style.display = '';
         }
 
-        const saveBtn = card.querySelector('.message__card-save-button') as HTMLElement | null;
-        const cancelBtn = card.querySelector('.message__card-cancel-button') as HTMLElement | null;
-        const editButton = card.querySelector('.message__card-edit-button') as HTMLElement;
-        const deleteButton = card.querySelector('.message__card-delete-button') as HTMLElement;
+        const saveBtn = card.querySelector('.button_save') as HTMLElement | null;
+        const cancelBtn = card.querySelector('.button_cancel') as HTMLElement | null;
+        const editButton = card.querySelector('.button_edit') as HTMLElement;
+        const deleteButton = card.querySelector('.button_delete') as HTMLElement;
         editButton.style.display = 'block';
         deleteButton.style.display = 'block';
         saveBtn?.remove();
@@ -151,7 +153,7 @@ export default class FeedView {
     private async handleEditClick(event: Event): Promise<void> {
         const target = event.target as HTMLElement;
 
-        if (target.matches('.message__card-edit-button')) {
+        if (target.matches('.button_edit')) {
             const card = target.closest('.message__card') as HTMLElement;
             if (card) {
                 this.enterEditMode(card);
@@ -159,12 +161,12 @@ export default class FeedView {
             return;
         }
 
-        if (target.matches('.message__card-save-button')) {
+        if (target.matches('.button_save')) {
             const card = target.closest('.message__card') as HTMLElement;
             if (!card) return;
             const id = Number(card.dataset.id);
             const textarea = card.querySelector(
-                '.message__card-textarea'
+                '.input_patch-message'
             ) as HTMLTextAreaElement | null;
             if (!textarea) return;
 
@@ -183,7 +185,7 @@ export default class FeedView {
             return;
         }
 
-        if (target.matches('.message__card-cancel-button')) {
+        if (target.matches('.button_cancel')) {
             const card = target.closest('.message__card') as HTMLElement;
             if (!card) return;
 
@@ -226,6 +228,19 @@ export default class FeedView {
             clearTimeout(scrollTimeout);
             scrollTimeout = window.setTimeout(() => this.handleScroll(), 50);
         });
+    }
+
+    static createSvgIcon(iconName: string): SVGElement {
+        const svgNamespace = 'http://www.w3.org/2000/svg';
+        const svgElement = document.createElementNS(svgNamespace, 'svg');
+        svgElement.setAttribute('class', `button__icon`);
+        svgElement.setAttribute('viewBox', '0 0 24 24');
+
+        const useElement = document.createElementNS(svgNamespace, 'use');
+        useElement.setAttribute('href', `#icon-${iconName}`);
+        svgElement.appendChild(useElement);
+
+        return svgElement;
     }
 
     getPageElements(): any {

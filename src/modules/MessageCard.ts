@@ -1,4 +1,5 @@
 import type Message from './Message.js';
+import FeedView from './FeedView.js';
 
 export default class MessageCard {
     private readonly element: HTMLElement;
@@ -50,14 +51,18 @@ export default class MessageCard {
         footerElement.appendChild(controlElement);
 
         const editButton = document.createElement('button');
-        editButton.classList.add('message__card-edit-button');
-        editButton.textContent = 'Edit';
+        editButton.classList.add('button', 'button_icon', 'button_edit');
         controlElement.appendChild(editButton);
 
+        const editIcon = FeedView.createSvgIcon('edit');
+        editButton.appendChild(editIcon);
+
         const deleteButton = document.createElement('button');
-        deleteButton.classList.add('message__card-delete-button');
-        deleteButton.textContent = 'Delete';
+        deleteButton.classList.add('button', 'button_icon', 'button_delete');
         controlElement.appendChild(deleteButton);
+
+        const deleteIcon = FeedView.createSvgIcon('delete');
+        deleteButton.appendChild(deleteIcon);
 
         return containerElement;
     }

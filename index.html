@@ -10,12 +10,19 @@
     </head>
     <body class="page">
         <div class="messages">
-            <div class="modal__form">
-                <form class="modal__form">
-                    <input type="text" class="modal__user-id-input" placeholder="Enter User ID" />
-                    <input type="text" class="modal__text-input" placeholder="Enter text" />
-                    <button type="button" class="modal__add-message-button">Add Message</button>
-                </form>
+            <button class="button button_show-modal">+</button>
+            <div class="modal">
+                <div class="modal__content">
+                    <form class="modal__form">
+                        <label class="label_modal">
+                            <input type="text" class="modal__user-id-input" placeholder="Enter User ID" />
+                        </label>
+                        <label class="label_modal">
+                            <input type="text" class="modal__text-input" placeholder="Enter text" />
+                        </label>
+                        <button type="button" class="button button_add-message">Add Message</button>
+                    </form>
+                </div>
             </div>
             <div class="messages__feed">
                 <!-- Dynamically generated -->

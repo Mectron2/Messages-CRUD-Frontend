@@ -8,8 +8,10 @@ const MESSAGES_LIMIT = 10;
 const pageElements = {
     userIdInput: document.querySelector('.modal__user-id-input'),
     textInput: document.querySelector('.modal__text-input'),
-    addMessageButton: document.querySelector('.modal__add-message-button'),
-    messagesFeed: document.querySelector('.messages__feed')
+    addMessageButton: document.querySelector('.button_add-message'),
+    messagesFeed: document.querySelector('.messages__feed'),
+    modal: document.querySelector('.modal'),
+    showModalButton: document.querySelector('.button_show-modal')
 };
 
 const feedModel = new FeedModel(MESSAGES_LIMIT, DATA_URL);

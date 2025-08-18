@@ -192,11 +192,32 @@ export default class FeedView {
         }
     }
 
+    private handleModalClose(event: Event): void {
+        const target = event.target as HTMLElement;
+
+        if (!target.closest('.modal__content')) {
+            const modal = target.closest('.modal') as HTMLElement;
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+    }
+
+    private handleModalShow(): void {
+        const modal = this.elements.modal as HTMLElement;
+        if (modal) {
+            modal.style.display = 'flex';
+        }
+    }
+
     bindEvents(): void {
         this.elements.messagesFeed.addEventListener('click', async (e: Event) => {
             await this.handleDeleteClick(e);
             await this.handleEditClick(e);
         });
+
+        this.elements.modal.addEventListener('click', (e: Event) => this.handleModalClose(e));
+        this.elements.showModalButton.addEventListener('click', () => this.handleModalShow());
 
         this.elements.addMessageButton.addEventListener('click', () => this.handleCreateClick());
 

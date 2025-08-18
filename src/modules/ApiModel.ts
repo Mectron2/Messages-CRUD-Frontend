@@ -1,5 +1,6 @@
-import type CreateMessageDto from "./CreateMessageDto.js";
-import type MessageResponse from "./MessageResponse.js";
+import type CreateMessageDto from './CreateMessageDto.js';
+import type MessageResponse from './MessageResponse.js';
+import type UpdateMessageDto from './UpdateMessageDto.js';
 
 export default class ApiModel {
     static async fetchMessages(url: string, limit = 10, start = 0): Promise<MessageResponse[]> {
@@ -8,7 +9,10 @@ export default class ApiModel {
         return res.json();
     }
 
-    static async createMessage(url: string, messageDto: CreateMessageDto): Promise<MessageResponse> {
+    static async createMessage(
+        url: string,
+        messageDto: CreateMessageDto
+    ): Promise<MessageResponse> {
         const res = await fetch(url, {
             method: 'POST',
             headers: {
@@ -25,5 +29,21 @@ export default class ApiModel {
             method: 'DELETE'
         });
         if (!res.ok) throw new Error(`Error deleting message: ${res.status}`);
+    }
+
+    static async updateMessage(
+        baseUrl: string,
+        id: number,
+        dto: UpdateMessageDto
+    ): Promise<MessageResponse> {
+        const res = await fetch(`${baseUrl}/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dto)
+        });
+        if (!res.ok) {
+            throw new Error(`Failed to update message ${id}: ${res.status}`);
+        }
+        return res.json();
     }
 }

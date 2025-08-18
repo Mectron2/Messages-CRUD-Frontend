@@ -1,7 +1,7 @@
-import MessageCard from "./MessageCard.js";
-import type Message from "./Message.js";
-import CreateMessageDto from "./CreateMessageDto.js";
-import type { FeedActions } from "./FeedActions.js";
+import MessageCard from './MessageCard.js';
+import type Message from './Message.js';
+import CreateMessageDto from './CreateMessageDto.js';
+import type { FeedActions } from './FeedActions.js';
 
 export default class FeedView {
     private readonly elements: any;
@@ -47,8 +47,8 @@ export default class FeedView {
 
     private async handleDeleteClick(event: Event): Promise<void> {
         const target = event.target as HTMLElement;
-        if (target.matches(".message__card-delete-button")) {
-            const card = target.closest(".message__card") as HTMLElement;
+        if (target.matches('.message__card-delete-button')) {
+            const card = target.closest('.message__card') as HTMLElement;
             if (card) {
                 const id = card.dataset.id as string;
                 await this.actions.handleDeleteMessage(Number(id));
@@ -62,7 +62,7 @@ export default class FeedView {
 
         const userId = Number(userIdRaw);
         if (!Number.isInteger(userId)) {
-            console.warn("Invalid userId:", userIdRaw);
+            console.warn('Invalid userId:', userIdRaw);
             return;
         }
 
@@ -71,7 +71,7 @@ export default class FeedView {
         try {
             await this.actions.handleCreateMessage(messageDto);
         } catch (err) {
-            console.error("Failed to create message:", err);
+            console.error('Failed to create message:', err);
         }
     }
 
@@ -80,17 +80,125 @@ export default class FeedView {
         const windowHeight = window.innerHeight;
         const docHeight = document.documentElement.scrollHeight;
 
-        if ((scrollTop + windowHeight >= docHeight - 50)) {
+        if (scrollTop + windowHeight >= docHeight - 50) {
             await this.actions.loadNextBlock();
         }
     }
 
+    private enterEditMode(card: HTMLElement): void {
+        if (card.classList.contains('editing')) return;
+        card.classList.add('editing');
+
+        const editButton = card.querySelector('.message__card-edit-button') as HTMLElement;
+        const deleteButton = card.querySelector('.message__card-delete-button') as HTMLElement;
+        editButton.style.display = 'none';
+        deleteButton.style.display = 'none';
+
+        const contentEl = card.querySelector('.message__card-content') as HTMLElement;
+        const currentText = contentEl.textContent as string;
+
+        if (contentEl) contentEl.style.display = 'none';
+
+        const textarea = document.createElement('textarea');
+        textarea.classList.add('message__card-textarea');
+        textarea.value = currentText;
+        textarea.rows = 4;
+
+        const info = card.querySelector('.message__card-info') as HTMLElement;
+        card.insertBefore(textarea, info);
+
+        const saveBtn = document.createElement('button');
+        saveBtn.classList.add('message__card-save-button');
+        saveBtn.textContent = 'Save';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.classList.add('message__card-cancel-button');
+        cancelBtn.textContent = 'Cancel';
+
+        info.appendChild(saveBtn);
+        info.appendChild(cancelBtn);
+
+        textarea.focus();
+    }
+
+    private exitEditMode(card: HTMLElement, restoreText?: string): void {
+        card.classList.remove('editing');
+
+        const textarea = card.querySelector(
+            '.message__card-textarea'
+        ) as HTMLTextAreaElement | null;
+        if (textarea) textarea.remove();
+
+        const contentEl = card.querySelector('.message__card-content') as HTMLElement | null;
+        if (contentEl) {
+            if (typeof restoreText === 'string') contentEl.textContent = restoreText;
+            contentEl.style.display = '';
+        }
+
+        const saveBtn = card.querySelector('.message__card-save-button') as HTMLElement | null;
+        const cancelBtn = card.querySelector('.message__card-cancel-button') as HTMLElement | null;
+        const editButton = card.querySelector('.message__card-edit-button') as HTMLElement;
+        const deleteButton = card.querySelector('.message__card-delete-button') as HTMLElement;
+        editButton.style.display = 'block';
+        deleteButton.style.display = 'block';
+        saveBtn?.remove();
+        cancelBtn?.remove();
+    }
+
+    private async handleEditClick(event: Event): Promise<void> {
+        const target = event.target as HTMLElement;
+
+        if (target.matches('.message__card-edit-button')) {
+            const card = target.closest('.message__card') as HTMLElement;
+            if (card) {
+                this.enterEditMode(card);
+            }
+            return;
+        }
+
+        if (target.matches('.message__card-save-button')) {
+            const card = target.closest('.message__card') as HTMLElement;
+            if (!card) return;
+            const id = Number(card.dataset.id);
+            const textarea = card.querySelector(
+                '.message__card-textarea'
+            ) as HTMLTextAreaElement | null;
+            if (!textarea) return;
+
+            const newText = textarea.value.trim();
+            if (!newText) {
+                console.warn('Text empty — skipping update');
+                return;
+            }
+
+            try {
+                await this.actions.handleEditMessage(id, { text: newText });
+                this.exitEditMode(card, newText);
+            } catch (err) {
+                console.error('Failed to save message:', err);
+            }
+            return;
+        }
+
+        if (target.matches('.message__card-cancel-button')) {
+            const card = target.closest('.message__card') as HTMLElement;
+            if (!card) return;
+
+            this.exitEditMode(card);
+            return;
+        }
+    }
+
     bindEvents(): void {
-        this.elements.messagesFeed.addEventListener("click", (e: Event) => this.handleDeleteClick(e));
-        this.elements.addMessageButton.addEventListener("click", () => this.handleCreateClick());
+        this.elements.messagesFeed.addEventListener('click', async (e: Event) => {
+            await this.handleDeleteClick(e);
+            await this.handleEditClick(e);
+        });
+
+        this.elements.addMessageButton.addEventListener('click', () => this.handleCreateClick());
 
         let scrollTimeout: number | undefined;
-        window.addEventListener("scroll", () => {
+        window.addEventListener('scroll', () => {
             clearTimeout(scrollTimeout);
             scrollTimeout = window.setTimeout(() => this.handleScroll(), 50);
         });

@@ -11,7 +11,12 @@ export default class Message {
         this.createdAt = createdAt;
     }
 
-    static fromJson(json: { id: number; userId: number; text: string; createdAt: string }): Message {
+    static fromJson(json: {
+        id: number;
+        userId: number;
+        text: string;
+        createdAt: string;
+    }): Message {
         return new Message(json.id, json.userId, json.text, json.createdAt);
     }
 

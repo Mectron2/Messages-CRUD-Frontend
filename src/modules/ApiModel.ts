@@ -19,4 +19,11 @@ export default class ApiModel {
         if (!res.ok) throw new Error(`Error creating message: ${res.status}`);
         return res.json();
     }
+
+    static async deleteMessage(url: string, id: number): Promise<void> {
+        const res = await fetch(`${url}/${id}`, {
+            method: 'DELETE'
+        });
+        if (!res.ok) throw new Error(`Error deleting message: ${res.status}`);
+    }
 }

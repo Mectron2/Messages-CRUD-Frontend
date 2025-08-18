@@ -36,6 +36,11 @@ export default class MessageCard {
         idElement.textContent = `Message id: ${id}`;
         infoElement.appendChild(idElement);
 
+        const deleteButton = document.createElement('button');
+        deleteButton.classList.add('message__card-delete-button');
+        deleteButton.textContent = 'Delete';
+        infoElement.appendChild(deleteButton);
+
         return containerElement;
     }
 

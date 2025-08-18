@@ -42,32 +42,25 @@ export default class FeedController {
         }
     }
 
-    setScrollEndEventListener(): void {
-        let scrollTimeout: number | undefined;
-
-        window.addEventListener('scroll', () => {
-            clearTimeout(scrollTimeout);
-
-            scrollTimeout = setTimeout(async () => {
-                const scrollTop = window.scrollY || document.documentElement.scrollTop;
-                const windowHeight = window.innerHeight;
-                const docHeight = document.documentElement.scrollHeight;
-
-                if ((scrollTop + windowHeight >= docHeight - 50)) {
-                    await this.loadNextBlock();
-                }
-            }, 50);
-        });
+    async handleDeleteMessage(id: number): Promise<void> {
+        try {
+            await this.model.deleteMessage(id);
+            const messageElement: HTMLElement = this.view?.getPageElements().messagesFeed.querySelector(`[data-id="${id}"]`);
+            if (messageElement) {
+                messageElement.remove();
+            }
+        } catch (error) {
+            console.error("Error deleting message:", error);
+        }
     }
 
     async init(): Promise<void> {
         try {
             const initialMessages = await this.model.loadMessages();
-            this.setScrollEndEventListener();
             this.view?.appendCards(initialMessages);
-            this.view?.addEventListeners();
+            this.view?.bindEvents();
         } catch (error) {
-            console.error("Error initializing slider:", error);
+            console.error("Error initializing feed:", error);
         }
     }
 }

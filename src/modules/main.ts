@@ -5,20 +5,22 @@ import FeedController from './FeedController.js';
 const DATA_URL = "http://localhost:3000/messages";
 const MESSAGES_LIMIT = 10;
 
-const sliderElements = {
+const pageElements = {
     userIdInput: document.querySelector('.modal__user-id-input'),
     textInput: document.querySelector('.modal__text-input'),
     addMessageButton: document.querySelector('.modal__add-message-button'),
     messagesFeed: document.querySelector('.messages__feed'),
 };
 
-const sliderModel = new FeedModel(MESSAGES_LIMIT, DATA_URL)
-const sliderController = new FeedController(sliderModel);
+const feedModel = new FeedModel(MESSAGES_LIMIT, DATA_URL)
+const feedController = new FeedController(feedModel);
 
-const sliderView = new FeedView(sliderElements, {
-    handleCreateMessage: (dto) => sliderController.handleCreateMessage(dto)
+const feedView = new FeedView(pageElements, {
+    handleCreateMessage: (dto) => feedController.handleCreateMessage(dto),
+    loadNextBlock: () => feedController.loadNextBlock(),
+    handleDeleteMessage: (id) => feedController.handleDeleteMessage(id),
 });
 
-sliderController.setView(sliderView);
+feedController.setView(feedView);
 
-sliderController.init().finally(() => console.debug("Slider initialized successfully."));
+feedController.init().finally(() => console.debug("Feed initialized successfully."));

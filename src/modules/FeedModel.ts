@@ -40,6 +40,11 @@ export default class FeedModel {
         return createdMessageResponse;
     }
 
+    async deleteMessage(messageId: number): Promise<void> {
+        await ApiModel.deleteMessage(this.dataUrl, messageId);
+        this.totalAppended--;
+    }
+
     getIsLoading(): boolean {
         return this.isLoading;
     }
